@@ -1,0 +1,90 @@
+.review-modal {
+  position: relative;
+  width: min(100%, 490px);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  animation: modalBounce 340ms var(--ease-bounce) both;
+}
+
+.review-modal__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 1.25rem;
+}
+
+.review-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.review-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.review-modal__field input,
+.review-modal__field select,
+.review-modal__field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.review-modal__field input:focus,
+.review-modal__field select:focus,
+.review-modal__field textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.review-modal__stars {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.review-modal__star {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 1.4rem;
+  color: rgba(26, 26, 26, 0.2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-bounce), color 180ms ease, border-color 180ms ease;
+}
+
+.review-modal__star.is-on {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.review-modal__error {
+  color: var(--color-accent-hover);
+  font-size: 0.86rem;
+}
+
+.review-modal__thanks {
+  background-color: var(--tint-mint);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.review-modal__thanks h4 {
+  font-size: 1.25rem;
+}

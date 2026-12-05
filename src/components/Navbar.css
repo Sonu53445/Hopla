@@ -1,0 +1,233 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  color: var(--color-text);
+  transition:
+    transform 320ms var(--ease-smooth),
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.is-over-dark {
+  color: var(--color-bg);
+}
+
+.navbar.is-scrolled {
+  background-color: rgba(251, 248, 243, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--color-border);
+}
+
+.navbar.is-over-dark.is-scrolled {
+  background-color: rgba(7, 7, 7, 0.68);
+  border-bottom-color: rgba(251, 248, 243, 0.12);
+}
+
+.navbar.is-hidden {
+  transform: translateY(-108%);
+}
+
+.navbar:focus-within {
+  transform: translateY(0);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 44px;
+  transition: transform var(--duration-fast) var(--ease-bounce);
+}
+
+.navbar__logo:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.navbar__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  display: inline-block;
+  margin-left: 2px;
+}
+
+.navbar__links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.25rem);
+}
+
+.navbar__link {
+  font-size: var(--text-sm);
+  padding: 0.5rem 0.25rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--duration-fast) ease;
+}
+
+.navbar__link.is-active,
+.navbar__link:hover {
+  color: var(--color-accent);
+}
+
+.navbar__underline {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  pointer-events: none;
+  transition:
+    transform 280ms var(--ease-bounce),
+    width 240ms var(--ease-smooth),
+    opacity 180ms ease;
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.navbar__cta {
+  padding: 0.48rem 1.25rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+.navbar__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.navbar__burger span {
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 240ms var(--ease-smooth);
+}
+
+.navbar__burger.is-open span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.navbar__burger.is-open span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* Global scroll progress line at bottom of navbar */
+.navbar__progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.navbar__progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Mobile Overlay Drawer */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-height) + 2rem) 1.5rem 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-16px);
+  transition: opacity 260ms ease, transform 300ms var(--ease-smooth);
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-menu__nav {
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+}
+
+.mobile-menu__link.is-active {
+  color: var(--color-accent);
+}
+
+.mobile-menu__num {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-accent);
+}
+
+.mobile-menu__cta {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .navbar__links {
+    display: none;
+  }
+  .navbar__burger {
+    display: inline-flex;
+  }
+  .navbar__cta {
+    padding: 0.42rem 0.95rem;
+    font-size: 0.88rem;
+  }
+}

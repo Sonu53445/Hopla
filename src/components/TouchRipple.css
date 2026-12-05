@@ -1,0 +1,29 @@
+.touch-ripple-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+.touch-ripple {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--color-accent);
+  background: radial-gradient(circle, rgba(255, 90, 54, 0.35) 0%, rgba(255, 90, 54, 0) 70%);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: tapPop 500ms var(--ease-smooth) forwards;
+}
+
+@keyframes tapPop {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.1);
+  }
+}

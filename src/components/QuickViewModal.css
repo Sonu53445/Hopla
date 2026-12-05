@@ -1,0 +1,285 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(26, 26, 26, 0.56);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  animation: fadeIn 200ms ease both;
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 880px);
+  max-height: 92svh;
+  overflow-y: auto;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  animation: modalBounce 340ms var(--ease-bounce) both;
+}
+
+.modal-card__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-bounce), background-color var(--duration-fast) ease;
+}
+
+.modal-card__close:hover {
+  background-color: var(--color-accent);
+  color: #fff;
+  transform: rotate(90deg) scale(1.06);
+}
+
+.modal-card__visual {
+  padding: 2rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-card__shoe {
+  width: 100%;
+  height: clamp(200px, 32svh, 290px);
+}
+
+.modal-card__slider-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.modal-card__slider-wrap input[type='range'] {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.modal-card__body {
+  padding: 2rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-card__title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+
+.modal-card__price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-accent);
+}
+
+.modal-card__desc {
+  color: var(--color-text-muted);
+  font-size: 1.04rem;
+}
+
+.modal-card__detail {
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.modal-card__colorways {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.modal-card__swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.modal-card__sizes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.modal-card__sizes-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.modal-card__guide-toggle {
+  font-size: 0.86rem;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.modal-card__size-guide {
+  margin-top: 0.65rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.84rem;
+}
+
+.modal-card__fit-tip {
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.modal-card__size-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.modal-card__size-table th,
+.modal-card__size-table td {
+  padding: 0.25rem 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-card__size-table th {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.modal-card__size-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.modal-card__size-pill {
+  padding: 0.38rem 0.82rem;
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-bounce), background-color 180ms ease;
+}
+
+.modal-card__size-pill.is-selected {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+  transform: scale(1.05);
+}
+
+/* Inline shoe reviews (max 2) */
+.modal-card__reviews {
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.modal-card__reviews-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+
+.modal-card__see-all {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.modal-card__review-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.modal-card__review-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+}
+
+.modal-card__review-stars {
+  color: var(--color-accent);
+}
+
+.modal-card__review-date {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.modal-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBounce {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 740px) {
+  .modal-card {
+    grid-template-columns: 1fr;
+  }
+  .modal-card__body {
+    padding: 1.4rem 1.2rem 1.65rem;
+  }
+}
