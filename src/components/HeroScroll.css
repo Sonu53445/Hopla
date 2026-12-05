@@ -225,10 +225,10 @@
   }
 }
 
-/* Mobile & Portrait: position text cleanly in top safe band so sneaker is never covered */
-@media (max-width: 767px) {
+/* Portrait Tablets & Mobile: keep headline in clean upper band so sneaker is never covered */
+@media (max-width: 900px) and (max-aspect-ratio: 1/1), (max-width: 767px) {
   .hero-scroll__beat {
-    top: calc(var(--nav-height) + 1rem);
+    top: calc(var(--nav-height) + 1.15rem);
     bottom: auto;
     left: 0;
     right: 0;
@@ -240,17 +240,17 @@
     padding-bottom: 0;
   }
   .hero-scroll__headline {
-    font-size: clamp(2.45rem, 11vw, 3.4rem);
+    font-size: clamp(2.4rem, 9.5vw, 4.2rem);
   }
   .hero-scroll__sub {
-    font-size: 1rem;
-    max-width: 26ch;
+    font-size: clamp(0.98rem, 2.5vw, 1.18rem);
+    max-width: 28ch;
   }
   .hero-scroll__orb {
-    width: 220px;
-    height: 220px;
-    top: 32%;
-    right: -10%;
+    width: clamp(210px, 46vw, 320px);
+    height: clamp(210px, 46vw, 320px);
+    top: 34%;
+    right: -8%;
   }
 }
 

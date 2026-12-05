@@ -141,10 +141,19 @@
   font-size: 1.02rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .story__top {
     grid-template-columns: 1fr;
   }
+  .story__pillars {
+    gap: 1rem;
+  }
+  .story__card {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 767px) {
   .story__pillars {
     grid-template-columns: 1fr;
   }

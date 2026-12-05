@@ -41,15 +41,21 @@ function drawHeroFrame(canvas, img) {
   const canvasAspect = targetW / targetH;
   const imgAspect = img.naturalWidth / img.naturalHeight;
 
-  const scale =
-    canvasAspect >= 1.05
-      ? Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight)
-      : Math.max((targetW * 1.15) / img.naturalWidth, (targetH * 0.56) / img.naturalHeight);
+  let scale;
+  if (canvasAspect >= 1.05) {
+    // Landscape desktop/tablet: full-bleed cover
+    scale = Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
+  } else {
+    // Portrait phone/tablet: keep entire sneaker toe-to-heel uncropped while filling width
+    const widthFitScale = (targetW * 1.18) / img.naturalWidth;
+    const maxHeightScale = (targetH * 0.56) / img.naturalHeight;
+    scale = Math.min(widthFitScale, maxHeightScale);
+  }
 
   const drawW = img.naturalWidth * scale;
   const drawH = img.naturalHeight * scale;
   const dx = (targetW - drawW) / 2;
-  const dy = canvasAspect >= 1.05 ? (targetH - drawH) / 2 : targetH * 0.56 - drawH / 2;
+  const dy = canvasAspect >= 1.05 ? (targetH - drawH) / 2 : targetH * 0.58 - drawH / 2;
 
   ctx.drawImage(img, dx, dy, drawW, drawH);
 

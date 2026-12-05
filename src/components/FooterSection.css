@@ -162,7 +162,7 @@
 
 .footer__wordmark {
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 19vw, 14.5rem);
+  font-size: clamp(3.6rem, 17.5vw, 14.5rem);
   line-height: 0.88;
   letter-spacing: -0.02em;
   display: inline-flex;

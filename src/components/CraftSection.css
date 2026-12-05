@@ -152,6 +152,15 @@
   .craft__inner {
     grid-template-columns: 1fr;
   }
+  .craft__pin {
+    width: 38px;
+    height: 38px;
+  }
+  .craft__pin::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
 }
 
 @media (max-width: 560px) {

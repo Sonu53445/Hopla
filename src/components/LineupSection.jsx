@@ -10,8 +10,9 @@ import './LineupSection.css';
 gsap.registerPlugin(ScrollTrigger);
 
 function getRingRadius(width) {
+  if (width < 420) return 152;
   if (width < 640) return 175;
-  if (width < 1024) return 285;
+  if (width < 1024) return 275;
   return 410;
 }
 

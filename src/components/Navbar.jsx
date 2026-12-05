@@ -97,16 +97,23 @@ export function Navbar({ onNavigate }) {
 
   useLayoutEffect(() => {
     moveIndicatorTo(activeId);
+    const onResize = () => moveIndicatorTo(activeId);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, [activeId]);
 
-  // Close mobile menu on Escape
+  // Close mobile menu on Escape and lock background scroll while open
   useEffect(() => {
     if (!menuOpen) return;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
   }, [menuOpen]);
 
   const handleAnchor = (e, href) => {
