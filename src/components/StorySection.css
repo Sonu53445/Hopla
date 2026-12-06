@@ -88,73 +88,251 @@
   color: var(--color-text-muted);
 }
 
-/* Why Hopla 3-card grid */
+/* Why Hopla — Wave Roadmap */
+.story__pillars-wrap {
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+
+.story__pillars-head {
+  text-align: center;
+  margin-bottom: clamp(2.2rem, 4.5vw, 3.5rem);
+}
+
+.story__pillars-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.story__eyebrow-line {
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
 .story__pillars-title {
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-  margin-bottom: 1.35rem;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.story__title-dot {
+  color: var(--color-accent);
+}
+
+.story__wave-stage {
+  position: relative;
+  min-height: 390px;
+}
+
+.story__wave-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 320px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.story__wave-line {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 6px 10px rgba(255, 90, 54, 0.22));
+}
+
+.story__wave-shadow {
+  stroke: rgba(26, 26, 26, 0.055);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.story__wave-svg-mobile {
+  display: none;
 }
 
 .story__pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.1rem, 2.5vw, 1.85rem);
+  position: relative;
+  width: 100%;
+  height: 390px;
 }
 
-.story__card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: clamp(1.4rem, 2.6vw, 2rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  transition:
-    transform var(--duration-med) var(--ease-bounce),
-    box-shadow var(--duration-fast) ease;
+.story__milestone {
+  position: static;
 }
 
-.story__card:hover {
-  transform: translateY(-7px) rotate(-1.2deg);
-  box-shadow: var(--shadow-soft);
+.story__milestone-badge {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
 }
 
-.story__icon-wrap {
-  width: 68px;
-  height: 68px;
-  border-radius: 20px;
-  background-color: var(--pillar-tint);
+.story__milestone--1 .story__milestone-badge {
+  left: 16%;
+  top: 244px;
+}
+
+.story__milestone--2 .story__milestone-badge {
+  left: 50%;
+  top: 72px;
+}
+
+.story__milestone--3 .story__milestone-badge {
+  left: 87%;
+  top: 108px;
+}
+
+.story__hex-badge {
+  position: relative;
+  width: 76px;
+  height: 84px;
   display: grid;
   place-items: center;
-  transition: transform var(--duration-fast) var(--ease-bounce);
+  filter:
+    drop-shadow(0 16px 26px rgba(255, 90, 54, 0.2))
+    drop-shadow(0 5px 12px rgba(26, 26, 26, 0.07));
+  transition:
+    transform var(--duration-med) var(--ease-bounce),
+    filter var(--duration-fast) ease;
 }
 
-.story__card:hover .story__icon-wrap {
-  transform: scale(1.08) rotate(7deg);
+.story__hex-frame {
+  display: block;
+}
+
+.story__hex-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.story__milestone:hover .story__hex-badge {
+  transform: translateY(-6px) rotate(-6deg) scale(1.08);
+  filter:
+    drop-shadow(0 20px 30px rgba(255, 90, 54, 0.3))
+    drop-shadow(0 8px 14px rgba(26, 26, 26, 0.09));
+}
+
+.story__milestone-copy {
+  position: absolute;
+  z-index: 2;
+}
+
+.story__milestone--1 .story__milestone-copy {
+  left: 4%;
+  top: 10px;
+  width: min(29%, 300px);
+}
+
+.story__milestone--2 .story__milestone-copy {
+  left: 39%;
+  top: 176px;
+  width: min(27%, 290px);
+}
+
+.story__milestone--3 .story__milestone-copy {
+  left: 73%;
+  top: 204px;
+  width: min(26%, 290px);
+}
+
+.story__milestone-num {
+  position: absolute;
+  top: -1.45rem;
+  right: 8%;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 5.5vw, 5.2rem);
+  line-height: 0.9;
+  color: rgba(26, 26, 26, 0.065);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
 }
 
 .story__card-title {
-  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  font-size: clamp(1.25rem, 1.85vw, 1.55rem);
+  margin-bottom: 0.45rem;
+  transition: color var(--duration-fast) ease;
+}
+
+.story__milestone:hover .story__card-title {
+  color: var(--color-accent);
 }
 
 .story__card-desc {
   color: var(--color-text-muted);
-  font-size: 1.02rem;
+  font-size: clamp(0.96rem, 1.25vw, 1.04rem);
+  line-height: 1.5;
 }
 
 @media (max-width: 960px) {
   .story__top {
     grid-template-columns: 1fr;
   }
-  .story__pillars {
-    gap: 1rem;
-  }
-  .story__card {
-    padding: 1.2rem;
-  }
 }
 
-@media (max-width: 767px) {
+/* Tablet portrait & mobile: switch cleanly to vertical S-wave timeline */
+@media (max-width: 899px) {
+  .story__wave-stage {
+    min-height: 0;
+  }
+  .story__wave-svg {
+    display: none;
+  }
+  .story__wave-svg-mobile {
+    display: block;
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: 8px;
+    width: 56px;
+    height: calc(100% - 44px);
+    pointer-events: none;
+  }
   .story__pillars {
-    grid-template-columns: 1fr;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.1rem;
+  }
+  .story__milestone {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+  .story__milestone--1 .story__milestone-badge,
+  .story__milestone--2 .story__milestone-badge,
+  .story__milestone--3 .story__milestone-badge,
+  .story__milestone--1 .story__milestone-copy,
+  .story__milestone--2 .story__milestone-copy,
+  .story__milestone--3 .story__milestone-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    transform: none;
+  }
+  .story__hex-badge {
+    width: 68px;
+    height: 74px;
+  }
+  .story__hex-frame {
+    width: 68px;
+    height: 74px;
+  }
+  .story__milestone-num {
+    top: -0.75rem;
+    right: 0.25rem;
+    font-size: 3.4rem;
   }
 }

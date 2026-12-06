@@ -9,7 +9,8 @@ export const storyData = {
     'Hopla began with a small sketchbook and one annoyance: why did comfy shoes always look clunky, while good-looking pairs left your heels aching by 5 PM?',
     'We spent two years testing soft EVA foam blends, wider toe boxes, and lighter uppers so every pair feels broken-in from the first sidewalk step—minimal enough for daily wear, playful enough to make you smile when you lace up.',
   ],
-  pillarsTitle: 'Why Hopla',
+  pillarsEyebrow: 'Hopla.',
+  pillarsTitle: 'Why Hopla.',
   pillars: [
     {
       id: 'comfy-first',
