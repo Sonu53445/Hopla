@@ -4,8 +4,8 @@
   height: 100vh;
   height: 100svh;
   min-height: 100dvh;
-  background-color: #070707;
-  color: var(--color-bg);
+  background-color: #dedcd9;
+  color: var(--color-text);
   overflow: hidden;
 }
 
@@ -26,7 +26,7 @@
   z-index: 1;
 }
 
-/* Soft coral parallax circle gently glowing behind/around the dark studio */
+/* Soft coral parallax glow gently complementing the studio sphere */
 .hero-scroll__orb {
   position: absolute;
   width: clamp(260px, 40vw, 520px);
@@ -34,29 +34,26 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 90, 54, 0.24) 0%,
-    rgba(255, 90, 54, 0.08) 52%,
+    rgba(255, 90, 54, 0.16) 0%,
+    rgba(255, 90, 54, 0.05) 52%,
     rgba(255, 90, 54, 0) 74%
   );
-  top: 20%;
-  right: 8%;
+  top: 18%;
+  right: 6%;
   z-index: 2;
   pointer-events: none;
-  mix-blend-mode: screen;
   will-change: transform;
 }
 
-/* Blend outer canvas edges smoothly into the dark studio tone */
+/* Blend bottom studio sweep smoothly into the cream page background */
 .hero-scroll__edge-blend {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, #070707 0%, rgba(7, 7, 7, 0) 14%),
-    linear-gradient(to top, #070707 0%, rgba(7, 7, 7, 0) 14%),
-    linear-gradient(to right, #070707 0%, rgba(7, 7, 7, 0) 10%),
-    linear-gradient(to left, #070707 0%, rgba(7, 7, 7, 0) 10%);
+    linear-gradient(to bottom, rgba(222, 220, 217, 0.35) 0%, rgba(222, 220, 217, 0) 10%),
+    linear-gradient(to top, var(--color-bg) 0%, rgba(251, 248, 243, 0.45) 5%, rgba(251, 248, 243, 0) 13%);
 }
 
 /* Headline beats overlay */
@@ -88,20 +85,21 @@
   font-family: var(--font-display);
   font-size: clamp(3rem, 7.5vw, 6.5rem);
   line-height: 0.96;
-  color: var(--color-bg);
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: var(--color-text);
+  text-shadow: 0 4px 24px rgba(251, 248, 243, 0.85);
 }
 
 .hero-scroll__headline--accent {
   color: var(--color-accent);
+  text-shadow: 0 4px 26px rgba(251, 248, 243, 0.92);
 }
 
 .hero-scroll__sub {
   margin-top: 0.65rem;
   font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-  color: rgba(251, 248, 243, 0.85);
+  color: var(--color-text);
   max-width: 28ch;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 16px rgba(251, 248, 243, 0.95);
 }
 
 /* Playful bouncing scroll hint */
@@ -117,7 +115,7 @@
   font-size: 0.92rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(251, 248, 243, 0.86);
+  color: var(--color-text);
   pointer-events: none;
 }
 
@@ -125,11 +123,11 @@
   width: 22px;
   height: 36px;
   border-radius: var(--radius-pill);
-  border: 2px solid rgba(251, 248, 243, 0.78);
+  border: 2px solid var(--color-text);
   display: flex;
   justify-content: center;
   padding-top: 5px;
-  background-color: rgba(7, 7, 7, 0.4);
+  background-color: rgba(251, 248, 243, 0.65);
 }
 
 .hero-scroll__hint-dot {
@@ -157,7 +155,7 @@
   right: 0;
   bottom: 0;
   height: 4px;
-  background-color: rgba(251, 248, 243, 0.14);
+  background-color: rgba(26, 26, 26, 0.12);
   z-index: 6;
   pointer-events: none;
 }

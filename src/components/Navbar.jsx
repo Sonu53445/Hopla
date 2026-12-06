@@ -13,7 +13,6 @@ import './Navbar.css';
 export function Navbar({ onNavigate }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [overDark, setOverDark] = useState(true);
   const [activeId, setActiveId] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
@@ -23,7 +22,7 @@ export function Navbar({ onNavigate }) {
   const navRef = useRef(null);
   const linkRefs = useRef({});
 
-  // Scroll-spy, progress line, hide-on-down/show-on-up, and dark-hero detection
+  // Scroll-spy, progress line, and hide-on-down/show-on-up
   useEffect(() => {
     const sectionIds = siteConfig.nav.links.map((l) => l.id);
 
@@ -36,14 +35,6 @@ export function Navbar({ onNavigate }) {
       const pct = Math.max(0, Math.min(1, y / maxScroll));
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${pct.toFixed(4)})`;
-      }
-
-      // Check if sticky bar is still sitting over the dark #hero canvas
-      const storyEl = document.getElementById('story');
-      if (storyEl) {
-        setOverDark(storyEl.getBoundingClientRect().top > 60);
-      } else {
-        setOverDark(true);
       }
 
       // Determine active section via viewport midpoint
@@ -127,9 +118,7 @@ export function Navbar({ onNavigate }) {
   return (
     <>
       <header
-        className={`navbar ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''} ${
-          overDark ? 'is-over-dark' : ''
-        }`}
+        className={`navbar ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''}`}
         aria-label="Primary navigation"
       >
         <div className="container navbar__inner">

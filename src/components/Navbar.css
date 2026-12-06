@@ -16,20 +16,11 @@
   border-bottom: 1px solid transparent;
 }
 
-.navbar.is-over-dark {
-  color: var(--color-bg);
-}
-
 .navbar.is-scrolled {
   background-color: rgba(251, 248, 243, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--color-border);
-}
-
-.navbar.is-over-dark.is-scrolled {
-  background-color: rgba(7, 7, 7, 0.68);
-  border-bottom-color: rgba(251, 248, 243, 0.12);
 }
 
 .navbar.is-hidden {

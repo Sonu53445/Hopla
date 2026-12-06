@@ -1,12 +1,12 @@
 /**
- * Extracts hero animation frames into responsive desktop (1280px) & mobile (720px)
+ * Extracts hero animation frames into responsive desktop (up to 1920px) & mobile (960px)
  * WebP sequences inside public/assets/hero/{desktop,mobile}/.
  *
  * Input priority (originals are NEVER modified):
- *   1. Any .gif files in ./assets/hero/ (played sequentially as chapters if multiple)
+ *   1. Any .gif/.mp4/.mov/.webm files in ./assets/hero/ (played sequentially as chapters)
  *   2. Existing extracted source frames in "./shoes gif/" (ezgif-frame-*.jpg)
  *
- * Caps output at 135 frames (evenly sampled) at WebP quality 75.
+ * Caps output at 144 frames (evenly sampled) at WebP quality 90.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -24,7 +24,7 @@ const MAX_FRAMES = 144; // Target 120-150 cap
 const DESKTOP_WIDTH = 1920; // Preserves up to 1080p HD (withoutEnlargement keeps 720p at 1280px)
 const MOBILE_WIDTH = 960;   // Crisp on 2x DPR phones without upscaling
 const WEBP_QUALITY = 90;    // High quality to avoid compounding source compression artifacts
-const LEAD_SKIP_FOR_FADE_IN = 8; // Start right as sneaker spotlight opens so first frame is crisp
+const LEAD_SKIP_FOR_FADE_IN = 20; // Skip initial fade-in mist so first frame immediately shows vibrant sneaker
 
 function findFfmpeg() {
   try {

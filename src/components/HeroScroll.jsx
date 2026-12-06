@@ -34,8 +34,8 @@ function drawHeroFrame(canvas, img) {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  // Match dark studio frame edge tone so portrait framing has zero visible box edges
-  ctx.fillStyle = '#070707';
+  // Match light studio frame edge tone so portrait framing has zero visible box edges
+  ctx.fillStyle = '#DEDCD9';
   ctx.fillRect(0, 0, targetW, targetH);
 
   const canvasAspect = targetW / targetH;
@@ -59,19 +59,22 @@ function drawHeroFrame(canvas, img) {
 
   ctx.drawImage(img, dx, dy, drawW, drawH);
 
-  // Subtle top/bottom vignette matching studio edges so there is no rectangular seam
-  const edgeHeight = Math.round(targetH * 0.14);
-  const topGrad = ctx.createLinearGradient(0, 0, 0, edgeHeight);
-  topGrad.addColorStop(0, '#070707');
-  topGrad.addColorStop(1, 'rgba(7, 7, 7, 0)');
-  ctx.fillStyle = topGrad;
-  ctx.fillRect(0, 0, targetW, edgeHeight);
+  if (canvasAspect < 1.05) {
+    // Feather the 16:9 frame top/bottom boundaries smoothly into the light studio canvas
+    const feather = Math.max(24, Math.round(drawH * 0.14));
+    const topGrad = ctx.createLinearGradient(0, Math.max(0, dy - 2), 0, dy + feather);
+    topGrad.addColorStop(0, '#DEDCD9');
+    topGrad.addColorStop(1, 'rgba(222, 220, 217, 0)');
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(0, Math.max(0, dy - 2), targetW, feather + 2);
 
-  const botGrad = ctx.createLinearGradient(0, targetH - edgeHeight, 0, targetH);
-  botGrad.addColorStop(0, 'rgba(7, 7, 7, 0)');
-  botGrad.addColorStop(1, '#070707');
-  ctx.fillStyle = botGrad;
-  ctx.fillRect(0, targetH - edgeHeight, targetW, edgeHeight);
+    const botStart = Math.max(0, dy + drawH - feather);
+    const botGrad = ctx.createLinearGradient(0, botStart, 0, Math.min(targetH, dy + drawH + 2));
+    botGrad.addColorStop(0, 'rgba(222, 220, 217, 0)');
+    botGrad.addColorStop(1, '#DEDCD9');
+    ctx.fillStyle = botGrad;
+    ctx.fillRect(0, botStart, targetW, feather + 2);
+  }
   void imgAspect;
 }
 
@@ -100,7 +103,7 @@ export function HeroScroll({ reducedMotion }) {
   const currentFrameIndexRef = useRef(0);
   const rafDrawPendingRef = useRef(false);
 
-  // Pick responsive WebP sequence (720px mobile vs 1280px desktop)
+  // Pick responsive WebP sequence (960px mobile vs 1920px desktop)
   const frameUrls = useMemo(() => {
     if (isMobile && heroFrames.mobile?.length) return heroFrames.mobile;
     return heroFrames.desktop || [];
@@ -348,7 +351,7 @@ export function HeroScroll({ reducedMotion }) {
   return (
     <section id="hero" ref={sectionRef} className="hero-scroll" aria-label="Hopla hero showcase">
       <div ref={stageRef} className="hero-scroll__stage">
-        {/* Background canvas rendering 135 WebP frames */}
+        {/* Background canvas rendering responsive WebP frames */}
         <canvas
           ref={canvasRef}
           className="hero-scroll__canvas"
